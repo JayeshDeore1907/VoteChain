@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || 'VoteChain' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="/" class="logo">⛓️ VoteChain</a>
+
+      <nav class="nav-links">
+        <% if (!user && !admin) { %>
+          <a href="/">Home</a>
+          <a href="/auth/register">Register</a>
+          <a href="/auth/login">Voter Login</a>
+          <a href="/admin/login">Admin</a>
+        <% } %>
+
+        <% if (user) { %>
+          <a href="/voter/dashboard">Dashboard</a>
+          <a href="/voter/vote">Vote</a>
+          <a href="/voter/result">Results</a>
+          <a href="/auth/logout">Logout</a>
+        <% } %>
+
+        <% if (admin) { %>
+          <a href="/admin/dashboard">Dashboard</a>
+          <a href="/admin/candidates">Candidates</a>
+          <a href="/admin/results">Results</a>
+          <a href="/admin/blockchain">Blockchain</a>
+          <a href="/admin/logout">Logout</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">

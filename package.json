@@ -1,0 +1,27 @@
+{
+  "name": "votechain",
+  "version": "1.0.0",
+  "description": "VoteChain - Blockchain Based Electronic Voting System (Simple Prototype)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js"
+  },
+  "keywords": ["blockchain","voting","e-voting","nodejs","mongodb","express"],
+  "author": "Jayesh Upendra Deore",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.5.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

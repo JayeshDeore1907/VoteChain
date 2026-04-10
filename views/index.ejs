@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Secure. Transparent. Immutable.</h1>
+      <p>
+        VoteChain is a blockchain-based electronic voting prototype that ensures
+        vote integrity, transparency, and tamper detection through a custom
+        blockchain ledger.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="/auth/register" class="btn btn-primary">Register as Voter</a>
+        <a href="/auth/login" class="btn btn-secondary">Voter Login</a>
+        <a href="/admin/login" class="btn btn-outline">Admin Login</a>
+      </div>
+    </div>
+
+    <div class="hero-card glass-card">
+      <h3>🔐 Core Features</h3>
+      <ul class="feature-list">
+        <li>One voter, one vote</li>
+        <li>Custom blockchain vote ledger</li>
+        <li>Vote receipt with block hash</li>
+        <li>Admin blockchain validation</li>
+        <li>Tamper detection system</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container grid-3">
+    <div class="info-card glass-card">
+      <h3>🧾 Voter Registration</h3>
+      <p>Users register securely using enrollment number, email, and password.</p>
+    </div>
+
+    <div class="info-card glass-card">
+      <h3>🗳️ Blockchain Voting</h3>
+      <p>Each vote is stored as a cryptographically linked block in the chain.</p>
+    </div>
+
+    <div class="info-card glass-card">
+      <h3>📊 Transparent Results</h3>
+      <p>Results are counted automatically while preserving voter privacy.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

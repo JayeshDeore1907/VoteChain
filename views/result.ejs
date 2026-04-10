@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="dashboard-section">
+  <div class="container">
+    <div class="page-header">
+      <h2>Election Results</h2>
+      <p>Live transparent counting powered by VoteChain</p>
+    </div>
+
+    <% if (candidates.length === 0) { %>
+      <div class="glass-card">
+        <p>No results available yet.</p>
+      </div>
+    <% } else { %>
+      <div class="result-grid">
+        <% candidates.forEach((candidate, index) => { %>
+          <div class="result-card glass-card <%= index === 0 ? 'winner-card' : '' %>">
+            <div class="candidate-symbol"><%= candidate.symbol %></div>
+            <h3><%= candidate.name %></h3>
+            <p><strong>Party:</strong> <%= candidate.party %></p>
+            <p class="vote-count"><%= candidate.votesCount %> Votes</p>
+            <% if (index === 0) { %>
+              <span class="winner-badge">Leading</span>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

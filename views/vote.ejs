@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <div class="container">
+    <div class="form-card glass-card wide-card">
+      <h2>Cast Your Vote</h2>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <% if (success) { %>
+        <div class="alert alert-success"><%= success %></div>
+      <% } %>
+
+      <% if (candidates.length > 0) { %>
+        <form action="/voter/vote" method="POST">
+          <div class="candidate-grid">
+            <% candidates.forEach(candidate => { %>
+              <label class="vote-option">
+                <input type="radio" name="candidateId" value="<%= candidate._id %>" required />
+                <div class="candidate-card selectable">
+                  <div class="candidate-symbol"><%= candidate.symbol %></div>
+                  <h4><%= candidate.name %></h4>
+                  <p><strong>Party:</strong> <%= candidate.party %></p>
+                  <p><%= candidate.manifesto || 'No manifesto available.' %></p>
+                </div>
+              </label>
+            <% }) %>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width mt-20">Submit Vote Securely</button>
+        </form>
+      <% } else { %>
+        <p>No active candidates available for voting.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

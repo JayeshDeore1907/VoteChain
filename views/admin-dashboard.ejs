@@ -1,0 +1,85 @@
+<%- include('partials/header') %>
+
+<section class="dashboard-section">
+  <div class="container">
+    <div class="page-header">
+      <h2>Admin Dashboard</h2>
+      <p>Monitor election statistics and blockchain integrity</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <% if (success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <div class="grid-3">
+      <div class="stat-card glass-card">
+        <h3>Total Voters</h3>
+        <p><%= stats.totalUsers %></p>
+      </div>
+
+      <div class="stat-card glass-card">
+        <h3>Total Votes</h3>
+        <p><%= stats.totalVotes %></p>
+      </div>
+
+      <div class="stat-card glass-card">
+        <h3>Total Candidates</h3>
+        <p><%= stats.totalCandidates %></p>
+      </div>
+    </div>
+
+    <div class="glass-card chain-status-card">
+      <h3>Blockchain Status</h3>
+      <p class="<%= chainStatus.valid ? 'status-done' : 'status-danger' %>">
+        <%= chainStatus.message %>
+      </p>
+
+      <div class="hero-buttons mt-20">
+        <a href="/admin/blockchain" class="btn btn-secondary">View Blockchain</a>
+        <a href="/admin/rebuild-chain" class="btn btn-outline">Rebuild Chain</a>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h3>Recent Vote Activity (Privacy Protected)</h3>
+      <p style="margin-bottom: 14px; color: #cbd9ff;">
+        Admin can verify which voters participated, but cannot see which candidate they selected.
+      </p>
+
+      <% if (recentVotes.length === 0) { %>
+        <p>No votes recorded yet.</p>
+      <% } else { %>
+        <div class="table-wrapper">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Voter Name</th>
+                <th>Enrollment No</th>
+                <th>Block Index</th>
+                <th>Timestamp</th>
+                <th>Voter Hash</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentVotes.forEach(vote => { %>
+                <tr>
+                  <td><%= vote.voter ? vote.voter.fullName : 'N/A' %></td>
+                  <td><%= vote.voter ? vote.voter.enrollmentNo : 'N/A' %></td>
+                  <td><%= vote.blockIndex %></td>
+                  <td><%= vote.timestamp %></td>
+                  <td><%= vote.voterHash %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

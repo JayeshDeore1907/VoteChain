@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <div class="container">
+    <div class="form-card glass-card">
+      <h2>Admin Login</h2>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <form action="/admin/login" method="POST">
+        <div class="form-group">
+          <label>Admin Email</label>
+          <input type="email" name="email" placeholder="Enter admin email" required />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter admin password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">Login as Admin</button>
+      </form>
+
+      <div class="alert alert-info mt-20">
+        Default Admin: <strong>admin@votechain.com</strong><br />
+        Password: <strong>Admin@123</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

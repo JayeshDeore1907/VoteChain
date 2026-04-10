@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<section class="form-section">
+  <div class="container">
+    <div class="form-card glass-card wide-card">
+      <h2>Vote Receipt</h2>
+
+      <div class="alert alert-success">
+        Your vote has been successfully recorded on the VoteChain blockchain.
+      </div>
+
+      <div class="receipt-box">
+        <p><strong>Candidate:</strong> <%= vote.candidate.name %></p>
+        <p><strong>Party:</strong> <%= vote.candidate.party %></p>
+        <p><strong>Block Index:</strong> <%= vote.blockIndex %></p>
+        <p><strong>Timestamp:</strong> <%= vote.timestamp %></p>
+
+        <div class="hash-box">
+          <label>Voter Hash</label>
+          <textarea readonly><%= vote.voterHash %></textarea>
+        </div>
+
+        <div class="hash-box">
+          <label>Block Hash</label>
+          <textarea readonly><%= vote.blockHash %></textarea>
+        </div>
+
+        <div class="hash-box">
+          <label>Previous Hash</label>
+          <textarea readonly><%= vote.previousHash %></textarea>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="/voter/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="/voter/result" class="btn btn-primary">View Results</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

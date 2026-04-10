@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+<section class="dashboard-section">
+  <div class="container">
+    <div class="page-header">
+      <h2>Blockchain Ledger</h2>
+      <p>Inspect blockchain integrity while preserving ballot privacy</p>
+    </div>
+
+    <div class="glass-card chain-status-card">
+      <h3>Chain Integrity</h3>
+      <p class="<%= chainStatus.valid ? 'status-done' : 'status-danger' %>">
+        <%= chainStatus.message %>
+      </p>
+    </div>
+
+    <% if (chain.length === 0) { %>
+      <div class="glass-card">
+        <p>No blockchain data available.</p>
+      </div>
+    <% } else { %>
+      <div class="blockchain-list">
+        <% chain.forEach(block => { %>
+          <div class="block-card glass-card">
+            <h3>Block #<%= block.index %></h3>
+            <p><strong>Timestamp:</strong> <%= block.timestamp %></p>
+
+            <div class="hash-box">
+              <label>Previous Hash</label>
+              <textarea readonly><%= block.previousHash %></textarea>
+            </div>
+
+            <div class="hash-box">
+              <label>Current Hash</label>
+              <textarea readonly><%= block.hash %></textarea>
+            </div>
+
+            <% if (block.index === 0) { %>
+              <div class="hash-box">
+                <label>Genesis Block Data</label>
+                <textarea readonly><%= JSON.stringify(block.data, null, 2) %></textarea>
+              </div>
+            <% } else { %>
+              <div class="hash-box">
+                <label>Voter Hash (Privacy Mode)</label>
+                <textarea readonly><%= block.data && block.data.voterHash ? block.data.voterHash : 'Hidden for privacy' %></textarea>
+              </div>
+
+              <div class="alert alert-info mt-20">
+                Candidate details are hidden in blockchain view to preserve ballot secrecy.
+              </div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
